@@ -711,6 +711,116 @@ section[aria-label="Latest news"] .news-feature .news-read{
 .sponsors-placeholder span{color:#F0E5FF;font-size:11px;line-height:1.45}
 .sponsors-placeholder a{display:inline-block;margin-top:4px;padding:10px 15px;border-radius:999px;background:#FFD84D;color:#39254F;text-decoration:none;font-size:11px;font-weight:800}
 
+
+/* MUSAWO BASIIMA-inspired visual refresh for SSAZA FM 99.8 */
+:root{
+  --blue:#123f2d;--blue2:#1b4b36;--yellow:#c9a13d;
+  --white:#f5f1df;--muted:#d8dfcf;
+  --ssaza-green:#153f2d;--ssaza-deep:#103626;--ssaza-cream:#f1efdf;--ssaza-gold:#c9a13d;
+}
+html,body{min-height:100%;background:var(--ssaza-deep)!important}
+body{
+  color:var(--ssaza-cream)!important;
+  background-color:var(--ssaza-deep)!important;
+  background-image:
+    radial-gradient(ellipse at 12% 16%,rgba(201,161,61,.07) 0 2px,transparent 3px),
+    radial-gradient(ellipse at 82% 34%,rgba(201,161,61,.06) 0 2px,transparent 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='170' viewBox='0 0 150 170'%3E%3Cg fill='none' stroke='%23c9a13d' stroke-opacity='.12' stroke-width='1.5'%3E%3Cpath d='M22 58Q24 30 58 17Q56 50 22 58Z M22 58L58 17'/%3E%3Cpath d='M105 142Q108 111 139 101Q137 132 105 142Z M105 142L139 101'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(155deg,#183f2d 0%,#103626 58%,#17432f 100%)!important;
+  background-size:170px 170px,210px 210px,150px 170px,auto!important;
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  position:relative;z-index:20;max-width:none;width:100%;
+  padding:15px max(18px,calc((100% - 760px)/2));
+  background:var(--ssaza-cream)!important;color:#17402e!important;
+  border-bottom:1px solid rgba(201,161,61,.75);
+  box-shadow:0 5px 18px rgba(0,0,0,.13);
+}
+header img{border:2px solid var(--ssaza-gold)!important;border-radius:50%!important}
+.brand{color:#17402e!important;font-family:Georgia,'Times New Roman',serif;font-weight:700!important;letter-spacing:.1px;font-size:20px}
+.tag{color:#8a6b28!important;font-weight:700;letter-spacing:2px}
+main{max-width:760px;padding:18px 18px 105px}
+.hero{text-align:left;padding:22px 4px 20px}
+.hero h1,.player-title,.section-title,.guide-heading h2{
+  color:#f0d58a!important;font-family:Georgia,'Times New Roman',serif;
+  font-weight:600!important;letter-spacing:.1px;
+}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:5px 0 14px}
+.hero p{color:#e0e5d7!important;font-size:15px;line-height:1.75;max-width:620px}
+.live,.program-guide,.news-feature{
+  background:rgba(20,65,46,.88)!important;
+  border:1px solid rgba(201,161,61,.38)!important;
+  border-radius:24px!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important;
+}
+.live{padding:18px}
+.live-top{color:#f0d58a}
+.player-title{color:#f0d58a!important}
+.player-sub,.hint,.eat-clock,.guide-note,.news-feature .news-meta{color:#d8dfcf!important}
+#caster-player{background:transparent!important}
+.ssaza-player-art{
+  border:1px solid rgba(201,161,61,.45)!important;
+  border-radius:18px!important;
+  /* Keep the station's established purple player artwork as its signature accent. */
+}
+.ssaza-live-now{border-color:rgba(201,161,61,.5)!important}
+.section-title{font-size:21px;margin:27px 2px 13px}
+.grid{gap:12px}
+.tile,.about{
+  background:rgba(239,237,220,.08)!important;
+  border:1px solid rgba(201,161,61,.34)!important;
+  border-radius:19px!important;color:#f5f1df!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.12);
+}
+.tile{min-height:105px;padding:17px 15px}
+.tile .emoji{font-size:21px}
+.tile strong{font-size:14px;font-weight:650}
+.tile small{color:#d8dfcf!important;line-height:1.5}
+.about{font-size:14px;line-height:1.75}
+.btn,.news-feature .news-read{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:13px 22px;border-radius:999px!important;
+  background:var(--ssaza-gold)!important;color:#173c2b!important;
+  font-weight:700!important;border:1px solid rgba(255,232,166,.45);
+  box-shadow:0 5px 14px rgba(0,0,0,.12);text-decoration:none;
+}
+.actions{gap:11px}
+.announcement-ticker{
+  border-color:rgba(201,161,61,.45)!important;
+  background:rgba(8,35,24,.32)!important;color:#e2e5d8!important;
+  border-radius:12px;padding:12px 0;
+}
+.announcement-track strong{color:#f0d58a!important}
+.program-guide{padding:17px}
+.guide-heading h2{font-size:22px}
+.show-card,.schedule-row{
+  background:rgba(7,35,24,.48)!important;
+  border:1px solid rgba(201,161,61,.25)!important;border-radius:15px!important;
+}
+.show-card small,.schedule-row .live-label{color:#f0d58a!important}
+.show-card span,.schedule-row time{color:#d8dfcf!important}
+.schedule-row.active{border-color:var(--ssaza-gold)!important;background:rgba(201,161,61,.13)!important;box-shadow:inset 3px 0 var(--ssaza-gold)!important}
+.day-tab{
+  background:rgba(239,237,220,.08)!important;color:#f5f1df!important;
+  border:1px solid rgba(201,161,61,.4)!important;border-radius:999px!important;
+}
+.day-tab[aria-selected="true"]{background:var(--ssaza-gold)!important;color:#173c2b!important;border-color:var(--ssaza-gold)!important}
+.news-feature{padding:19px}
+.news-feature .news-kicker,.news-feature h3{color:#f0d58a!important}
+.news-feature p{color:#e0e5d7!important;line-height:1.7}
+.sponsor-card{background:rgba(239,237,220,.08)!important;border-color:rgba(201,161,61,.4)!important;border-radius:15px!important;box-shadow:none!important}
+.sponsor-card img{background:#103626!important}
+.sponsor-card h3{color:#f0d58a!important}
+.sponsor-card span{color:#e0e5d7!important}
+nav{
+  background:rgba(13,48,34,.97)!important;border-top:1px solid rgba(201,161,61,.48)!important;
+  backdrop-filter:blur(14px);padding-top:12px!important;
+}
+nav a{color:#f1efdf!important}
+footer{color:#d8dfcf!important}
+@media(min-width:600px){.hero{text-align:left}.hero h1{font-size:44px}}
+@media(max-width:420px){header{padding:13px 16px}.brand{font-size:18px}.tag{font-size:10px;letter-spacing:1.5px}main{padding-left:16px;padding-right:16px}}
+
 </style>
 </head>
 <body>
