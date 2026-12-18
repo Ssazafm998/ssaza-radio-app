@@ -839,6 +839,17 @@ footer{color:#d8dfcf!important}
 .listen-live-button small{display:block;margin-top:4px;font-size:9px;letter-spacing:1px;opacity:.82}
 @media(prefers-reduced-motion:reduce){.listen-live-button{transition:none}}
 
+
+/* Inline Caster player, revealed on demand without leaving the homepage */
+.listen-live-button{font:inherit;cursor:pointer;text-align:left}
+.inline-radio-player{margin-top:14px;padding:16px;border:1px solid rgba(201,161,61,.42);border-radius:20px;background:rgba(9,39,27,.88);box-shadow:0 10px 25px rgba(0,0,0,.18)}
+.inline-radio-player[hidden]{display:none!important}
+.inline-radio-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#f0d58a;font-size:12px;font-weight:700;letter-spacing:1.2px}
+.inline-radio-dot{width:8px;height:8px;border-radius:50%;background:#e64d55;box-shadow:0 0 0 4px rgba(230,77,85,.14)}
+#caster-inline-widget{width:100%;min-height:80px;overflow:hidden;border-radius:12px}
+#caster-inline-widget iframe{width:100%;max-width:100%;border:0;border-radius:12px}
+.inline-radio-note{margin:11px 2px 0;color:#d8dfcf;font-size:12px;line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -866,10 +877,17 @@ footer{color:#d8dfcf!important}
 </div>
 </section>
 <section class="listen-cta" id="listen" aria-label="Listen to SSAZA FM 99.8 live">
-  <a class="listen-live-button" href="https://ssazafm998.ismyradio.com/" target="_blank" rel="noopener noreferrer">
+  <button class="listen-live-button" id="listen-live-toggle" type="button" aria-expanded="false" aria-controls="inline-radio-player">
     <span class="listen-live-icon" aria-hidden="true">▶</span>
-    <span><strong>LISTEN LIVE</strong><small>SSAZA FM 99.8 · EDDOBOOZI LYA'MUNASSINGO</small></span>
-  </a>
+    <span><strong id="listen-live-label">LISTEN LIVE</strong><small>SSAZA FM 99.8 · EDDOBOOZI LYA'MUNASSINGO</small></span>
+  </button>
+  <div id="inline-radio-player" class="inline-radio-player" hidden>
+    <div class="inline-radio-heading"><span class="inline-radio-dot"></span> SSAZA FM 99.8 · LIVE STREAM</div>
+    <div id="caster-inline-widget" class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="e7fe2d05-27ac-4935-9b56-4d7eb9f0152d" data-theme="dark" data-color="C9A13D" data-channelId="a34855f8-171a-45d7-a514-49771491d510" data-rendered="false">
+      <a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a>
+    </div>
+    <p class="inline-radio-note">Tap the play control above to start listening. Playback stays on this page.</p>
+  </div>
 </section>
 
 
@@ -1030,4 +1048,31 @@ footer{color:#d8dfcf!important}
 </script>
 
 
+<script>
+
+/* Load the station stream player only after the listener requests it */
+(function(){
+  const button=document.getElementById('listen-live-toggle');
+  const panel=document.getElementById('inline-radio-player');
+  const label=document.getElementById('listen-live-label');
+  const widget=document.getElementById('caster-inline-widget');
+  if(!button||!panel||!label||!widget)return;
+  let widgetRequested=false;
+  button.addEventListener('click',()=>{
+    const opening=panel.hidden;
+    panel.hidden=!opening;
+    button.setAttribute('aria-expanded',String(opening));
+    label.textContent=opening?'RADIO PLAYER READY':'LISTEN LIVE';
+    if(opening&&!widgetRequested){
+      widgetRequested=true;
+      const script=document.createElement('script');
+      script.src='https://cdn.cloud.caster.fm/widgets/embed.js';
+      script.async=true;
+      script.onerror=()=>{widgetRequested=false;label.textContent='TAP TO RETRY LIVE RADIO';};
+      document.body.appendChild(script);
+    }
+  });
+})();
+
+</script>
 </body></html>
