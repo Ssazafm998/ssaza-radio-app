@@ -821,6 +821,24 @@ footer{color:#d8dfcf!important}
 @media(min-width:600px){.hero{text-align:left}.hero h1{font-size:44px}}
 @media(max-width:420px){header{padding:13px 16px}.brand{font-size:18px}.tag{font-size:10px;letter-spacing:1.5px}main{padding-left:16px;padding-right:16px}}
 
+
+/* Clean station-branded Listen Live call to action; no embedded player */
+.listen-cta{margin:8px 0 24px;padding:0}
+.listen-live-button{
+  width:100%;min-height:76px;display:flex;align-items:center;justify-content:center;gap:15px;
+  padding:15px 20px;border-radius:999px;text-decoration:none;
+  background:linear-gradient(135deg,#d8b34f,#bd9130);color:#173c2b;
+  border:1px solid rgba(255,238,181,.65);box-shadow:0 9px 24px rgba(0,0,0,.2);
+  transition:transform .18s ease,filter .18s ease;
+}
+.listen-live-button:active{transform:scale(.985)}
+.listen-live-button:hover{filter:brightness(1.06)}
+.listen-live-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;
+  border:1.5px solid rgba(23,60,43,.55);border-radius:50%;font-size:15px;padding-left:2px}
+.listen-live-button strong{display:block;font-size:18px;letter-spacing:1.3px}
+.listen-live-button small{display:block;margin-top:4px;font-size:9px;letter-spacing:1px;opacity:.82}
+@media(prefers-reduced-motion:reduce){.listen-live-button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -847,19 +865,11 @@ footer{color:#d8dfcf!important}
   </div>
 </div>
 </section>
-<section class="live" id="listen">
-<div class="live-top"><span><i class="dot"></i>LIVE RADIO</span><span>99.8 FM</span></div>
-<div class="player-title">Listen to SSAZA FM</div><div class="player-sub">Tap play below to listen live</div>
-<div id="caster-player">
-<div class="ssaza-live-now" role="status" aria-label="SSAZA FM live presenter on air">
-  <div class="ssaza-live-top"><span class="ssaza-live-dot"></span><span>ON AIR NOW</span><span class="ssaza-live-frequency">99.8 FM</span></div>
-  <div class="ssaza-live-main" id="ssaza-live-programme">Checking programme…</div>
-  <div class="ssaza-live-sub" id="ssaza-live-slot">UGANDA TIME · UPDATING AUTOMATICALLY</div>
-  <div class="ssaza-live-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
-<div data-type="newStreamPlayer" data-publicToken="e7fe2d05-27ac-4935-9b56-4d7eb9f0152d" data-theme="dark" data-color="FFE500" data-channelId="a34855f8-171a-45d7-a514-49771491d510" data-rendered="false" class="cstrEmbed"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div>
-</div>
-
+<section class="listen-cta" id="listen" aria-label="Listen to SSAZA FM 99.8 live">
+  <a class="listen-live-button" href="https://ssazafm998.ismyradio.com/" target="_blank" rel="noopener noreferrer">
+    <span class="listen-live-icon" aria-hidden="true">▶</span>
+    <span><strong>LISTEN LIVE</strong><small>SSAZA FM 99.8 · EDDOBOOZI LYA'MUNASSINGO</small></span>
+  </a>
 </section>
 
 
@@ -1019,5 +1029,5 @@ footer{color:#d8dfcf!important}
 })();
 </script>
 
-<script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
+
 </body></html>
